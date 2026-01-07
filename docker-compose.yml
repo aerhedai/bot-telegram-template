@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  bot:
+    build: .
+    container_name: telegram-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/app/logs
+      # Uncomment if using SQLite database
+      # - ./bot.db:/app/bot.db
+    environment:
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    # Uncomment below if you need to connect to other services
+    # networks:
+    #   - bot-network
+
+# Uncomment if you need a database service
+# services:
+#   postgres:
+#     image: postgres:15-alpine
+#     container_name: telegram-bot-db
+#     restart: unless-stopped
+#     environment:
+#       POSTGRES_USER: ${DB_USER:-botuser}
+#       POSTGRES_PASSWORD: ${DB_PASSWORD:-botpassword}
+#       POSTGRES_DB: ${DB_NAME:-botdb}
+#     volumes:
+#       - postgres_data:/var/lib/postgresql/data
+#     networks:
+#       - bot-network
+
+# networks:
+#   bot-network:
+#     driver: bridge
+
+# volumes:
+#   postgres_data:
